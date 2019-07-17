@@ -8,12 +8,17 @@
 ## ArgumentManager
 使用ArgumentManager来注册和获得Argument  
 设置处理某个Class的Argument  
+
     void setClassDefaultArgument(Argument argument);  
+
 添加一个Argument  
+
     void appendArgument(Argument argument);  
+
 注意，如果添加的Argument的名字已被注册，那么就会报一个异常  
 
 获得Argument
+
     Argument getArgument(Class clazz);
 
     Argument getArgument(String argumentName);
