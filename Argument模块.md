@@ -3,7 +3,7 @@
 
 /teleport world x y z
 
-我们认为world,x,y,z就是Argument，即Argument只指代一个参数且只处理一个参数  
+我们认为world就是Argument,x也是一个Argument,y也是,z也是。即Argument只指代一个参数且只处理一个参数  
 
 ## ArgumentManager
 使用ArgumentManager来注册和获得Argument  
