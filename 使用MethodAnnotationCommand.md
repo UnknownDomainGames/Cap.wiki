@@ -1,4 +1,4 @@
-MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并让用户只关注命令，在MethodAnnotationCommand中使用了[ArgumentManager](https://github.com/UnknownDomainGame/Cap/wiki/Argument%E6%A8%A1%E5%9D%97)和CompleteManager以方便自定义，缺点在于有一些注解打破的内聚。
+MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并让用户只关注命令，在MethodAnnotationCommand中使用了[ArgumentManager](https://github.com/UnknownDomainGame/Cap/wiki/Argument%E6%A8%A1%E5%9D%97)和CompleteManager以方便自定义，缺点在于有一些注解打破了内聚。
 
 ## 使用MethodAnnotationCommand
 
