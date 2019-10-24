@@ -29,7 +29,7 @@ MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并
 注解一个方法，令其可被MethodAnnotationCommand解析  
 必须要输入方法名，desc(说明)和helpMessage是可选的
 ### @Permission
-注解一个方法，可以输入多个权限，系统将为你自动判断命令的发送者是否含有此权限，权限的具体逻辑参见　(权限)[https://github.com/UnknownDomainGame/Cap/wiki/%E6%9D%83%E9%99%90%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3]
+注解一个方法，可以输入多个权限，系统将为你自动判断命令的发送者是否含有此权限，权限的具体逻辑参见　[权限](https://github.com/UnknownDomainGame/Cap/wiki/%E6%9D%83%E9%99%90%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 ### @ArgumentHandler
 注解一个参数，输入的是注册于ArgumentManager中Argument名字，可将此参数的Argument设置为你所输入的Argument  
 要使用此注解，请在ArgumentManager注册你的Argument，并在Builder设置ArgumentManager，否则将使用默认的ArgumentManager，默认的Manager可能不具有你所输入的Argument  
