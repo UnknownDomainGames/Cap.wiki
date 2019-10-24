@@ -1,5 +1,5 @@
 · [**Home**](https://github.com/UnknownDomainGame/Cap/wiki)  
 · [**了解CAP**](https://github.com/UnknownDomainGame/Cap/wiki/%E4%BA%86%E8%A7%A3CAP)  
-　-使用SimpleCommand  
-　-使用MethodAnnotationCommand  
-　-使用ClassAnnotationCommand
+　-[**使用SimpleCommand](https://github.com/UnknownDomainGame/Cap/wiki/%E4%BD%BF%E7%94%A8SimpleCommand)  
+　-[**使用MethodAnnotationCommand**](https://github.com/UnknownDomainGame/Cap/wiki/%E4%BD%BF%E7%94%A8MethodAnnotationCommand)  
+　-[**使用ClassAnnotationCommand**](https://github.com/UnknownDomainGame/Cap/wiki/%E4%BD%BF%E7%94%A8ClassAnnotationCommand)
