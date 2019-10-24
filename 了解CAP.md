@@ -13,9 +13,9 @@ CommandManager是负责Command的注册与使用的类
 
 如何获得Command实例？
 你可以选择：  
--SimpleCommand
--MethodAnnotationCommand
--ClassAnnotationCommand
+-SimpleCommand  
+-MethodAnnotationCommand  
+-ClassAnnotationCommand  
 -自己实现
 
 ## CommandSender
