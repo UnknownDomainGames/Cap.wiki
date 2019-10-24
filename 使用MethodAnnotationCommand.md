@@ -1,1 +1,81 @@
-123
+MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并让用户只关注命令，在MethodAnnotationCommand中使用了[ArgumentManager](https://github.com/UnknownDomainGame/Cap/wiki/Argument%E6%A8%A1%E5%9D%97)和CompleteManager以方便自定义，缺点在于有一些枚举打破的内聚。
+
+## 使用MethodAnnotationCommand
+
+首先创建一个类，负责执行命令，我们做一个简单的say命令
+
+    @Command("say")
+    public void say(String message){
+        System.out.println(message);
+    }
+
+一个简单的命令执行器就做好了，接下来我们将其注册，并执行，为了保证安全，我们将构造方法隐藏，并对外暴露了Builder，使用Builder进行实例化，获取builder需要给予一个[CommandManager](https://github.com/UnknownDomainGame/Cap/wiki/%E4%BA%86%E8%A7%A3CAP#commandmanager)
+
+    MethodAnnotationCommand.getBuilder(commandManager)
+        .addCommandHandler(commandHandler) //将带有@Command的类实例化并添加
+        .register() // 已注册的命令不再注册，未注册的命令将会被注册
+    
+    commandManager.execute(sender,"say "hello world"")  //执行
+
+一个简单的命令就做好并执行了，我觉得，仅仅只是输出message是不够的，我还要知道是谁说了这句话，那么我可以将命令改为
+
+    @Command("say")
+    public void say(@Sender CommandSender sender,String message){
+        System.out.println(sender.getSenderName()+":"+message);
+    }
+
+## Annotations
+### @Command
+注解一个方法，令其可被MethodAnnotationCommand解析  
+必须要输入方法名，desc(说明)和helpMessage是可选的
+### @Permission
+注解一个方法，可以输入多个权限，系统将为你自动判断命令的发送者是否含有此权限，权限的具体逻辑参见　(权限)[https://github.com/UnknownDomainGame/Cap/wiki/%E6%9D%83%E9%99%90%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3]
+### @ArgumentHandler
+注解一个参数，输入的是注册于ArgumentManager中Argument名字，可将此参数的Argument设置为你所输入的Argument  
+要使用此注解，请在ArgumentManager注册你的Argument，并在Builder设置ArgumentManager，否则将使用默认的ArgumentManager，默认的Manager可能不具有你所输入的Argument  
+例子:
+
+    @Command("say")
+    public void say(@ArgumentHandler("myArgument") String message){
+        System.out.println(message);
+    }
+
+### @Completer
+注解一个参数，输入的是注册于CompleteManager中Completer的名字，设置参数的Completer为你所设定的Completer  
+要使用此注解，请CompleterManager注册你的Completer，并在Builder设置CompleterManager，否则默认的CompleterManager内可能没有你所指定的Completer
+
+### @Required
+注解一个String，在以下情形时你可以用到它:
+
+    @Command("argument")
+    public void argument(String value, Argument argument){
+        if(value.equals("set")){
+            //TODO
+        }else if(value.equals("remove")){
+            //TODO
+        }else{
+            //TODO
+        }
+    }
+
+使用Required你可以将其更改为
+
+    @Command("argument")
+    public void argumentSet(@Required("set") String value, Argument argument){
+        //TODO
+    }
+
+    @Command("argument")
+    public void argumentRemove(@Required("remove") String value, Argument argument){
+        //TODO
+    }
+
+被Required注解的String，在执行时只可能是你设置的字符串，Required只能注解String
+
+### @Tip
+为一个参数打上tip，tip将会在玩家补全命令时，更好的提示玩家
+例：
+
+   /teleport defo
+
+此时玩家补全
