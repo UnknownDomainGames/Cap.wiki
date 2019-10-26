@@ -94,6 +94,7 @@ MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并
 
 
 ### @Generator
+注解于构造方法上，可注解多个
 有时，我们需要写一个超长的命令，或者需要用一个需要很多参数才能创建的类，这时就可以使用Generator  
 以teleport为例，我们可以将命令改写为:
 
