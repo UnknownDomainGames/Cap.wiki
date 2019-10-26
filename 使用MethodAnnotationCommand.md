@@ -42,9 +42,9 @@ MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并
         System.out.println(message);
     }
 
-### @Completer
-注解一个参数，输入的是注册于CompleteManager中Completer的名字，设置参数的Completer为你所设定的Completer  
-要使用此注解，请CompleterManager注册你的Completer，并在Builder设置CompleterManager，否则默认的CompleterManager内可能没有你所指定的Completer
+### @Suggester
+注解一个参数，输入的是注册于SuggesterManager中Suggester的名字，设置参数的Suggester为你所设定的Suggester
+要使用此注解，请SuggesterManager注册你的Suggester，并在Builder设置SuggesterManager，否则默认的SuggesterManager内可能没有你所指定的Suggester
 
 ### @Required
 注解一个String，在以下情形时你可以用到它:
