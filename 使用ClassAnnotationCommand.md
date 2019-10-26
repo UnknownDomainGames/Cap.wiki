@@ -70,8 +70,3 @@ ClassAnnotation是为了提高自定义而设计的，与MethodAnnotation不同�
     }
 
 另外，如你所见，和Generator一样，一些Annotation也能注解于Provide的方法上。
-
-### @Suggest
-注解一个方法，这个方法将替代系统，完全控制当玩家请求Suggest时的动作，系统将会自动把以匹配且符合的值设置到属性，并将其他属性设置为空  
-方法必须返回List<String> 且形参必须是(CommandSender,String[])  
-CommandSender将会是请求的发送者，数组则是玩家已输入的值，包待输入的部分
