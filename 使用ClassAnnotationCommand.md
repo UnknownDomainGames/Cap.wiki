@@ -36,37 +36,6 @@ ClassAnnotation是为了提高自定义而设计的，与MethodAnnotation不同�
 注解于属性上，作用与MethodAnnotation相同
 ### @Tip
 注解于属性上，作用与MethodAnnotation相同
-### @Generator
-注解于属性上，作用与MethodAnnotation相同
 ## 新增的Annotations
 ### @Ignore
 注解于属性上，在类中，所有属性都默认为玩家必须输入的参数，将此注解标记于属性上，即可让系统忽略这个属性
-### @Provide
-注解于方法上。用于替代Generator，有时，我们不一定有权利将Generator添加在某个类上，这时我们就可以使用Provide替代
-
-    ClassAnnotationCommand.getBuilder(simpleCommandManager)
-            .caseCommand("say", new Runnable() {
-                public Location location;
-
-                @Override
-                public void run() {
-                    System.out.println(location);
-                }
-                @Provide
-                public void provideLocation(@Tip("x") int x,@Tip("y") int y,@Tip("z") int z){
-                    return new Location(x,y,z);
-                }
-            })
-            .register();
-　
-
-    class Location{
-        int x;
-        int y;
-        int z;
-        public Location(int x,int y,int z){
-            //set value
-        }
-    }
-
-另外，如你所见，和Generator一样，一些Annotation也能注解于Provide的方法上。
