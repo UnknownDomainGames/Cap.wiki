@@ -1,0 +1,3 @@
+CommandNode是MethodAnnotation和ClassAnnotation使用的数据结构，用以增强Argument，使创建命令更为简便
+
+
