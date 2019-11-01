@@ -92,28 +92,3 @@ MethodAnnotationCommand是为了方便使用而打造的，优点在于快速并
                x   y   z
     /teleport 
 
-
-### @Generator
-注解于构造方法上，可注解多个
-有时，我们需要写一个超长的命令，或者需要用一个需要很多参数才能创建的类，这时就可以使用Generator  
-以teleport为例，我们可以将命令改写为:
-
-    @Command("teleport")
-    public void teleport(@Sender CommandSender sender,Location location){
-        sender.teleport(location)
-    }
-　
-
-    class Location{
-        int x;
-        int y;
-        int z;
-        @Generator
-        public Location(int x,int y,int z){
-            //set value
-        }
-    }
-
-这样，系统就会为你自动构建Location并执行命令，对于玩家来说，x,y,z的输入仍然是一样的，对于你来说，使用起来更舒服了  
-Generator只是通过组合Argument而成，如果被注解的构造方法中含有没有注册于ArgumentManager的参数，那么就会抛出异常  
-对于被注解的构造方法，也可以对其参数使用ArgumentHandler，Tip，Sender等注解
