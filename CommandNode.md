@@ -44,4 +44,4 @@ CommandNode就会一个个检查用户的数据正确与否
 
 面对返回同样一个值，系统会这样构建CommandNode
 
-![1](https://raw.githubusercontent.com/UnknownDomainGame/Cap/master/docs/CommandNode.3.png)
+![1](https://raw.githubusercontent.com/UnknownDomainGame/Cap/master/docs/CommandNode.4.png)
